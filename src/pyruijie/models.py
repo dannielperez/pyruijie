@@ -185,6 +185,12 @@ class GatewayClientDevice(BaseModel):
 
     model_config = {"populate_by_name": True, "extra": "allow"}
 
+    @field_validator("channel", "rssi", mode="before")
+    @classmethod
+    def _normalize_missing_radio_measurement(cls, value: object) -> object:
+        # Wired gateway clients report empty strings for wireless measurements.
+        return None if value == "" else value
+
     @field_validator("mac", mode="before")
     @classmethod
     def _normalize_mac(cls, value: object) -> str:

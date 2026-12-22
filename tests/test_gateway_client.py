@@ -217,6 +217,8 @@ class TestGatewayClientInventory:
                         "mac": "0C:38:3E:2C:9D:84",
                         "vlanId": 80,
                         "ifname": "port 5",
+                        "channel": "",
+                        "rssi": "",
                         "vendorSpecific": "preserved",
                     },
                     {
@@ -224,6 +226,8 @@ class TestGatewayClientInventory:
                         "ipAddr": "10.200.80.131",
                         "macAddress": "0C-38-3E-2C-98-3D",
                         "vid": "80",
+                        "channel": "6",
+                        "rssi": "-54",
                     },
                 ],
             },
@@ -241,6 +245,10 @@ class TestGatewayClientInventory:
         ]
         assert [item.vlan_id for item in clients] == [80, 80]
         assert clients[0].interface == "port 5"
+        assert clients[0].channel is None
+        assert clients[0].rssi is None
+        assert clients[1].channel == 6
+        assert clients[1].rssi == -54
         assert clients[0].model_dump()["vendorSpecific"] == "preserved"
         call = mock_post.call_args
         assert call.kwargs["json"]["method"] == "devSta.get"
